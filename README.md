@@ -10,25 +10,33 @@ A tiny native Swift utility that rounds the bottom-left and bottom-right corners
 - Rebuilds the masks when display configuration changes.
 - Ignores mouse events, so the overlays do not interfere with interaction.
 
-## Requirements
+## Install
 
-- macOS
-- Swift compiler (included with Xcode Command Line Tools)
-
-## Build and run
-
-Clone the repository, then run:
+Open Terminal, paste this command, and press Enter:
 
 ```sh
-swiftc RoundedCorners.swift -o rounded-corners
-./rounded-corners
+curl -fsSL https://raw.githubusercontent.com/thomasrene/macos-rounded-corners/main/RoundedCorners.swift -o /tmp/RoundedCorners.swift && swiftc /tmp/RoundedCorners.swift -o "$HOME/rounded-corners" && (nohup "$HOME/rounded-corners" >/dev/null 2>&1 &)
 ```
 
-Keep the process running while you want the rounded corners enabled. Stop it with `Ctrl+C`.
+That's it — the rounded corners will appear immediately and the utility will keep running in the background.
+
+**Requirement:** macOS with the Swift compiler installed. If `swiftc` is missing, install Apple's free Command Line Tools with:
+
+```sh
+xcode-select --install
+```
+
+## Stop
+
+To stop the utility:
+
+```sh
+pkill -x rounded-corners
+```
 
 ## Customize
 
-Change the `radius` value in `RoundedCornersController` to adjust the corner size. The default is `16` points.
+To adjust the corner size, change the `radius` value in `RoundedCornersController` (default: `16` points), then run the install command again.
 
 ## License
 
